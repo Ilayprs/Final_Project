@@ -9,8 +9,7 @@ app.use(express.static(path.join(__dirname, 'store')));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 // Connect to MongoDB
-mongoose.connect('mongodb+srv://ilaypreiss10:WO9uG6pLo8I1PIo5@project.zpnipmo.mongodb.net/', {
-    useNewUrlParser: true,
+mongoose.connect(process.env.MONGODB_URI, {    useNewUrlParser: true,
     useUnifiedTopology: true,
 });
 const db = mongoose.connection;
